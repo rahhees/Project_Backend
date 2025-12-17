@@ -1,0 +1,51 @@
+﻿using Domain.Entities;
+using Domain.Enums;
+using Microsoft.EntityFrameworkCore;
+
+namespace Infrastructure.Persistence
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options)
+            : base(options)
+        {
+        }
+
+        //create table of users
+
+        public DbSet<User> Users { get; set; }
+
+        //create table of products
+        public DbSet<Product> Products { get; set; }    
+        
+        //create table wishlist 
+
+        public DbSet<WishlistEntity> Wishlists { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<WishlistEntity>()
+                .HasIndex(w => new { w.UserId, w.ProductId }).IsUnique();
+
+
+            modelBuilder.Entity<User>().HasData(
+                new
+                {
+                    Id = 100,
+                    Name = "Admin",
+                    Email = "rahees12@gmail.com",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("rahees123"),
+                    Role = Roles.Admin,
+                    IsBlocked = false,
+                    CreatedAt = DateTime.UtcNow,
+                    RefreshToken = (string?)null,
+                    RefreshTokenExpiryTime = (DateTime?)null
+                }
+            );
+        }
+
+        
+    }
+}
