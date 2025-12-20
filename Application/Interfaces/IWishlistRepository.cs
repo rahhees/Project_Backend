@@ -11,5 +11,11 @@ namespace Application.Interfaces
     {
         Task AddAsync(int userId,int ProductId);
         Task<bool> ExistsAsync(int userId, int productId);
+
+        Task RemoveAsync(int userId, int productId);
+
+        Task<List<Product>> GetWishlistByUserIdAsync(int userId);
+
+        Task ClearAsync(int userId);
     }
 }

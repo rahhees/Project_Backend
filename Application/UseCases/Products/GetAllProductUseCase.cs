@@ -20,7 +20,11 @@ public class GetAllProductsUseCase
             Id = p.Id,
             Name = p.Name,
             Price = p.Price,
-            Stock = p.Stock
+            Stock = p.Stock,
+            Category =p.Category,
+            Image = p.Image,
+            Images = p.Images
+
         }).ToList();
     }
 }

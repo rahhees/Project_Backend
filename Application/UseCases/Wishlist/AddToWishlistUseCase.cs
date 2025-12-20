@@ -25,6 +25,7 @@ namespace Application.UseCases.Wishlist
         {
             _userRepo = userRepo;
             _productRepo = productRepo;
+            _wishlistRepo = wishlistRepository;
         }
 
         public async Task ExecuteAsync(int userId, int productId)
@@ -33,11 +34,15 @@ namespace Application.UseCases.Wishlist
             if (product == null)
                 throw new NotFoundException("Product not found");
 
-            //var user = await _userRepo.GetByIdAsync(userId);
-            //user.add(productId);
 
-            if (await _wishlistRepo.ExistsAsync(userId, productId))
-                throw new ValidationException("Product Already in Wishlist");
+            var exists = await _wishlistRepo.ExistsAsync(userId, productId);
+            if (exists)
+            {
+                await _wishlistRepo.RemoveAsync(userId, productId);
+                return;
+            }
+
+            
 
             await _wishlistRepo.AddAsync(userId, productId);
         }

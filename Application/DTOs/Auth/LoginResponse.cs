@@ -8,13 +8,13 @@ namespace Application.DTOs.Auth
 {
     public  class LoginResponse
     {
-        //public string Message { get; set; } 
+       
         public string AccessToken { get; set; } 
 
         public string RefreshToken { get; set; } 
 
-        //public DateTime AccessTokenExpiry { get; set; };
+        public string Role { get; set; }
 
-        //public UserResponse User { get; set; } = null!;
+        
     }
 }

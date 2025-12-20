@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
+using Infrastructure.Persistance;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -30,5 +31,46 @@ namespace Infrastructure.Persistance.Repository
             _context.Wishlists.Add(wishlist);
             await _context.SaveChangesAsync();
         }
+
+        //remove from wishlist if it is already in the table 
+
+        public async Task RemoveAsync(int userId,int productId)
+        {
+            var entity = await _context.Wishlists
+          .FirstOrDefaultAsync(w => w.UserId == userId && w.ProductId == productId);
+
+            if (entity == null)
+                return; 
+
+            _context.Wishlists.Remove(entity);
+            await _context.SaveChangesAsync();
+        }
+
+        //get the added wishlist items 
+
+        public async Task<List<Product>> GetWishlistByUserIdAsync(int userId)
+        {
+            return await _context.Wishlists
+                .Where(w => w.UserId == userId)
+                .Include(w => w.Product)
+                .Select(w => w.Product)
+                .ToListAsync();
+        }
+
+        //clear entire wishlist items 
+
+        public async Task ClearAsync(int userId)
+        {
+            var items = await _context.Wishlists.Where(i => i.UserId == userId).ToListAsync();
+
+            if (!items.Any())
+            {
+                return;
+            }
+            _context.Wishlists.RemoveRange(items);
+            await _context.SaveChangesAsync();
+        }
+
+
     }
 }

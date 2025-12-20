@@ -28,17 +28,14 @@ namespace Infrastructure.Repository
 
         public async Task<User?> GetByEmailAsync(string email)
         {
-            //return await _context.Users
-            //    .Include(u=>u.cart)
-            //    .FirstOrDefaultAsync(x => x.Email == email);
-
+            
             return await _context.Users.FirstOrDefaultAsync(x => x.Email == email);
         }
 
         public async Task<User?> GetByIdAsync(int id)
         {
 
-            //return await _context.Users.Include(i => i.Cart).FirstOrDefaultAsync(u => u.Id == id);
+            
 
             return await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
         }
@@ -48,6 +45,30 @@ namespace Infrastructure.Repository
             return await _context.Users.AnyAsync(x => x.Email == email);
         }
 
-   
+        //show the users 
+        public async Task<List<User>> GetAllAsync()
+        {
+            return await _context.Users
+                .OrderByDescending(u => u.Id)
+                .ToListAsync();
+        }
+
+        //delete user by their id 
+
+        public async Task DeleteAsync(User user)
+        {
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync();
+        }
+
+        ////block or unblock users 
+
+        //public async Task UpdateAsync(User user)
+        //{
+        //    _context.Users.Update(user);
+        //    await _context.SaveChangesAsync();
+        //}
+
+        
     }
 }

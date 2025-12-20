@@ -18,19 +18,19 @@ namespace Project.WebAPI.Controllers
             _loginUseCase = loginUseCase;
         }
 
-        [HttpPost("register")]
-        public async Task<IActionResult> SignUp(SignUpRequest request)
+        [HttpPost("Register")]
+        public async Task<IActionResult> SignUp([FromBody]RegisterRequest request)
         {
             await _signupUseCase.ExecuteAsync(request);
-            return Ok(ApiResponse<string>.Success("User registered successfully"));
+            return Ok(ApiResponse<string>.Success("Login registered successfully"));
         }
 
 
-        [HttpPost("login")]
-        public async Task<IActionResult> Login(LoginRequest request)
+        [HttpPost("Login")]
+        public async Task<IActionResult> Login([FromBody]LoginRequest request)
         {
             var result = await _loginUseCase.ExecuteAsync(request);
-            return Ok(ApiResponse<LoginResponse>.Success(result, "Login successful"));
+            return Ok(new { ApiResponse = result, message = "Login Successfull" });
         }
 
     }

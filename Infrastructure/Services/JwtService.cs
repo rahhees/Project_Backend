@@ -24,17 +24,22 @@ namespace Infrastructure.Services
 
             var keyBytes = Encoding.UTF8.GetBytes(jwtKey);
 
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString());
+
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
                 new Claim(ClaimTypes.Email, user.Email),
                 new Claim(ClaimTypes.Role, user.Role.ToString())
             };
+            var expiryMinutes = int.Parse(_configuration["Jwt:AccessTokenMinutes"]!);
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
+
+
                 Subject = new ClaimsIdentity(claims),
-                Expires = DateTime.UtcNow.AddMinutes(15),
+                Expires = DateTime.UtcNow.AddMinutes(expiryMinutes),
                 SigningCredentials = new SigningCredentials(
                     new SymmetricSecurityKey(keyBytes),
                     SecurityAlgorithms.HmacSha256

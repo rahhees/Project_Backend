@@ -17,9 +17,9 @@ namespace Application.UseCases.Product
         {
             _repository = repository;
         }
-        public async Task<ProductResponse> ExecuteAsync(int ProductId)
+        public async Task<ProductResponse> ExecuteAsync(int productId)
         {
-           var product = await _repository.GetByIdAsync(ProductId);
+           var product = await _repository.GetByIdAsync(productId);
 
             if(product == null)
             

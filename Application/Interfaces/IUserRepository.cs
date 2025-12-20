@@ -14,5 +14,15 @@ namespace Application.Interfaces
         Task<bool> EmailExistsAsync(string email);
         Task AddAsync(User user);
         Task UpdateAsync(User user);
+
+        //get all users
+
+        Task<List<User>> GetAllAsync();
+
+        Task DeleteAsync(User user);
+
+
+       
+
     }
 }

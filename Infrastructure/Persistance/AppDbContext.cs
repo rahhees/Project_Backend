@@ -16,11 +16,16 @@ namespace Infrastructure.Persistence
         public DbSet<User> Users { get; set; }
 
         //create table of products
-        public DbSet<Product> Products { get; set; }    
-        
+        public DbSet<Product> Products { get; set; }
+
         //create table wishlist 
 
         public DbSet<WishlistEntity> Wishlists { get; set; }
+
+        //create table for the cart
+
+        public DbSet<CartEntity> Carts { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -34,7 +39,8 @@ namespace Infrastructure.Persistence
                 new
                 {
                     Id = 100,
-                    Name = "Admin",
+                    FirstName = "Admin",
+                    LastName = "User",
                     Email = "rahees12@gmail.com",
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("rahees123"),
                     Role = Roles.Admin,
@@ -46,6 +52,5 @@ namespace Infrastructure.Persistence
             );
         }
 
-        
     }
 }

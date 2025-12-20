@@ -59,5 +59,40 @@ namespace Infrastructure.Persistance.Repository
         }
 
 
+        public async Task AddAsync(Product product)
+        {
+            _context.Products.Add(product);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<bool> ExistsByNameAsync(string name)
+        {
+            return await _context.Products
+                .AnyAsync(p => p.Name.ToLower() == name.ToLower());
+        }
+
+        //working of the put update a specific item 
+        public async Task UpdateAsync(Product product)
+        {
+            _context.Products.Update(product);
+            await _context.SaveChangesAsync();
+        }
+        //delete product from products list
+
+        public async Task DeleteAsync(Product product)
+        {
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
+        }
+        //search product based on the query 
+
+        public async Task<List<Product>> SearchAsync(string query)
+        {
+            query = query.Trim().ToLower();
+
+            return await _context.Products
+                .Where(p => p.Name.ToLower().Contains(query) || p.Category.ToLower().Contains(query)) .ToListAsync();
+        }
+
     }
 }

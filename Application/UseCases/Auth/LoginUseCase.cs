@@ -8,13 +8,13 @@ using System.Threading.Tasks;
 
 namespace Application.UseCases.Auth
 {
-    public  class LoginUseCase
+    public class LoginUseCase
     {
         private readonly IUserRepository _repo;
         private readonly IJwtService _jwt;
 
-        
-        public LoginUseCase(IUserRepository repo,IJwtService jwt)
+
+        public LoginUseCase(IUserRepository repo, IJwtService jwt)
         {
             _repo = repo;
             _jwt = jwt;
@@ -23,12 +23,20 @@ namespace Application.UseCases.Auth
         public async Task<LoginResponse> ExecuteAsync(LoginRequest request)
         {
 
+          
+          
             //validate the user 
 
             var user = await _repo.GetByEmailAsync(request.Email);
+
+
             if(user == null)
             {
                 throw new UnauthorizedAccessException("Invalid Credentials");
+            }
+            if (user.IsBlocked)
+            {
+                throw new UnauthorizedAccessException("Your Account is Blocked. Please Contact Support");
             }
 
             //validate the password
@@ -57,7 +65,8 @@ namespace Application.UseCases.Auth
             {
           
                 AccessToken = accessToken,
-                RefreshToken = refreshToken
+                RefreshToken = refreshToken,
+                Role = user.Role.ToString()
             };
         }
     }

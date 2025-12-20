@@ -16,5 +16,9 @@ namespace Application.DTOs.Product
         public int Stock { get; set; }
 
         public string Category { get; set; }
+
+        public string Image { get; set; }
+
+        public List<string> Images { get; set; }
     }
 }

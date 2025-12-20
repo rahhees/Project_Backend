@@ -1,8 +1,13 @@
 using Application.DTOs;
+using Application.DTOs.Cart;
 using Application.Interfaces;
+using Application.UseCases.Admin;
 using Application.UseCases.Auth;
+using Application.UseCases.Cart;
 using Application.UseCases.Product;
+using Application.UseCases.Products;
 using Application.UseCases.Wishlist;
+using CloudinaryDotNet.Actions;
 using Infrastructure.Persistance.Repository;
 using Infrastructure.Persistence;
 using Infrastructure.Repository;
@@ -10,6 +15,7 @@ using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using Microsoft.OpenApi.Models;
 using System.Text;
 
@@ -21,10 +27,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
 
 builder.Services.AddSwaggerGen(c =>
 {
+    c.EnableAnnotations();
+
     c.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "My API", 
@@ -82,44 +90,53 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
-builder.Services.AddScoped<AdminLoginUseCase>();
 
-//sign up register dependency 
+
+//registereds repsositories
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
-builder.Services.AddScoped<SignupUseCase>();
-
-//login register dependency also the jwtservice
-
-
-builder.Services.AddScoped<LoginUseCase>();
-builder.Services.AddScoped<IJwtService, JwtService>();
-
-//get allproducts register dependency 
-
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
-builder.Services.AddScoped<GetAllProductsUseCase>();
-
-//get product by specific Id
-
-builder.Services.AddScoped<GetProductByIdUseCase>();
-
-//get product by its  category
-
-builder.Services.AddScoped<GetProductByCategory>();
-                                                
-//get product by paginated
-
-builder.Services.AddScoped<GetPaginatedProducts>();
-
-//add product to the wishlist
-
-builder.Services.AddScoped<AddWishlistUseCase>();
 builder.Services.AddScoped<IWishlistRepository, WishlistRepository>();
+builder.Services.AddScoped<ImageStorageService, CloudinaryService>();
+builder.Services.AddScoped<ICartRepository, CartRepository>();
 
-//register the product repository
 
-builder.Services.AddScoped<IProductRepository, ProductRepository>();
+//register services
+
+builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IFileService, FileService>();
+
+
+//register usecases
+
+builder.Services.AddScoped<SignupUseCase>();
+builder.Services.AddScoped<LoginUseCase>();
+builder.Services.AddScoped<GetAllProductsUseCase>();
+builder.Services.AddScoped<GetProductByIdUseCase>();
+builder.Services.AddScoped<GetProductByCategory>();
+builder.Services.AddScoped<GetPaginatedProducts>();
+builder.Services.AddScoped<CreateProductUseCase>();
+builder.Services.AddScoped<ReplaceProductUseCase>();
+builder.Services.AddScoped<UpdateProductUseCase>();
+builder.Services.AddScoped<DeleteProductUseCase>();
+builder.Services.AddScoped<AddWishlistUseCase>();
+builder.Services.AddScoped<GetWishlistUseCase>();
+builder.Services.AddScoped<ClearWishlistUseCase>();
+builder.Services.AddScoped<GetCartItemsUseCase>();
+builder.Services.AddScoped<AddToCartUseCase>();
+builder.Services.AddScoped<UpdateCartItemUseCase>();
+builder.Services.AddScoped<RemoveCartItemUseCase>();
+builder.Services.AddScoped<ClearCartUseCase>();
+builder.Services.AddScoped<SearchProductUseCase>();
+builder.Services.AddScoped<GetAllUserCase>();
+builder.Services.AddScoped<GetUserByIdUseCase>();
+builder.Services.AddScoped<DeleteUserCase>();
+builder.Services.AddScoped<BlockUnblockUser>();
+
+
+
+
+
 
 //provide the connection with appsettings.json 
 
@@ -142,9 +159,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseStaticFiles();
+
 app.UseAuthentication();
 
 app.UseAuthorization();
+
 
 app.MapControllers();
 

@@ -1,36 +1,43 @@
-﻿//using Domain.Exceptions;
-//using System;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Text;
-//using System.Threading.Tasks;
+﻿namespace Domain.Entities
+{
+    public class CartEntity
+    {
+        public int Id { get; private set; }
 
-//namespace Domain.Entities
-//{
-//    public  class CartItem
-//    {
-//        public Guid ProductId { get; set; }
+        public int UserId { get; private set; }
+        public int ProductId { get; private set; }
 
-//        public Guid Id { get; set; }
+        public int Quantity { get; private set; }
 
-//        public int Quanitity { get; set; }
+        public Product Product { get; private set; } = null!;
 
-//        private CartItem() { }
+        private CartEntity() { }
 
-//        public CartItem(Guid productId,int quantity)
-//        {
-//            if (Quanitity <= 0)
-//                throw new DomainException("Quanity must be greater than zero");
+        public CartEntity(int userId, int productId, int quantity)
+        {
+            UserId = userId;
+            ProductId = productId;
+            Quantity = quantity;
+        }
 
-//            ProductId = productId;
-//            Quanitity = quantity;   
-//        }
+        //adding to the cart
+        public void UpdateQuantity(int quantity)
+        {
+            if (quantity <= 0)
+                throw new ArgumentException("Quantity must be greater than zero");
 
-//        public void IncreaseQuantity(int amount)
-//        {
-//            Quanitity += amount;
-//        }
+            Quantity = quantity;
+        }
 
+        //increase the quantity of the product
 
-//    }
-//}
+        public void IncreaseQuantity(int amount = 1)
+        {
+            UpdateQuantity(Quantity + amount);
+        }
+
+        //delete specific product from the cart 
+
+       
+    }
+}

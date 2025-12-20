@@ -12,12 +12,15 @@ namespace Domain.Entities
         public int UserId { get; private set; }
         public int ProductId { get; private set; }
 
+        public Product Product { get; set; } = null!;
+
         private WishlistEntity() { }
 
         public WishlistEntity(int userId, int productId)
         {
             UserId = userId;
             ProductId = productId;
+         
         }
     }
 }
